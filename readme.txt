@@ -3,9 +3,9 @@ Contributors: domainsupport
 Donate link: https://webd.uk/product/options-for-twenty-twenty-one-upgrade/
 Tags: twenty-twenty-one, twentytwentyone, change, customize, modify
 Requires at least: 4.6
-Tested up to: 7.0
-Requires PHP: 5.6
-Stable tag: 1.8.0
+Tested up to: 7.2
+Requires PHP: 7.0
+Stable tag: 1.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -223,6 +223,9 @@ Easily use this plugin to modify WordPress default Twenty Twenty-One theme ...
 Changing fonts in a WordPress theme is not a customisation that is limited to the Twenty Twenty-One theme. There are lots of plugins out there that already perform this task.
 
 == Changelog ==
+
+= 1.8.1 =
+* Preparing for WordPress v7.2
 
 = 1.8.0 =
 * Fix a minor issue highlighted by "Plugin Check" code review and preparing for WordPress v7.0
@@ -533,5 +536,5 @@ Changing fonts in a WordPress theme is not a customisation that is limited to th
 
 == Upgrade Notice ==
 
-= 1.8.0 =
-* Fix a minor issue highlighted by "Plugin Check" code review and preparing for WordPress v7.0
+= 1.8.1 =
+* Preparing for WordPress v7.2

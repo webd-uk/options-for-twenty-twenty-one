@@ -1,7 +1,7 @@
 <?php
 /*
  * Plugin Name: Options for Twenty Twenty-One
- * Version: 1.8.0
+ * Version: 1.8.1
  * Plugin URI: https://webd.uk/product/options-for-twenty-twenty-one-upgrade/
  * Description: Adds powerful customizer options to modify all aspects of the default Wordpress theme Twenty Twenty-One
  * Author: Webd Ltd
@@ -19,7 +19,7 @@ if (!class_exists('options_for_twenty_twenty_one_class')) {
 
 	class options_for_twenty_twenty_one_class {
 
-        const VERSION = '1.8.0';
+        const VERSION = '1.8.1';
 
 		function __construct() {
 
@@ -4202,7 +4202,10 @@ color: <?php echo wp_kses($mod, 'strip'); ?>;
 
         		if (!empty($svg)) {
 
+                    // Apply the same core filters as Walker_Nav_Menu to match its rendered title.
+                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
                     $title = apply_filters('the_title', $item->title, $item->ID);
+                    // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
                     $title = apply_filters('nav_menu_item_title', $title, $item, $args, $depth);
         			$item_output = str_replace($title, $svg, $item_output);
 
@@ -4509,15 +4512,17 @@ color: <?php echo wp_kses($mod, 'strip'); ?>;
 
     if (ofttoCommon::is_theme_being_used('twentytwentyone')) {
 
-	    $options_for_twenty_twenty_one_object = new options_for_twenty_twenty_one_class();
+        // The premium plugin uses this global to detect the active base plugin.
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+        $options_for_twenty_twenty_one_object = new options_for_twenty_twenty_one_class();
 
     } else {
 
         if (is_admin()) {
 
-            $themes = wp_get_themes();
+            $oftto_themes = wp_get_themes();
 
-            if (!isset($themes['twentytwentyone'])) {
+            if (!isset($oftto_themes['twentytwentyone'])) {
 
                 add_action('admin_notices', 'oftto_wrong_theme_notice');
 
