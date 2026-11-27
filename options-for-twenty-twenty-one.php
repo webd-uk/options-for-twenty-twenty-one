@@ -11,19 +11,15 @@
  * Text Domain: options-for-twenty-twenty-one
  */
 
-
-
 if (!defined('ABSPATH')) {
     exit('This isn\'t the page you\'re looking for. Move along, move along.');
 }
-
-
 
 if (!class_exists('options_for_twenty_twenty_one_class')) {
 
 	class options_for_twenty_twenty_one_class {
 
-        public static $version = '1.8.0';
+        const VERSION = '1.8.0';
 
 		function __construct() {
 
@@ -4187,7 +4183,7 @@ color: <?php echo wp_kses($mod, 'strip'); ?>;
 
         function oftto_enqueue_customize_preview_js() {
 
-            wp_enqueue_script('oftto-customize-preview', plugin_dir_url( __FILE__ ) . 'js/customize-preview.js', array('jquery','customize-preview'), self::$version, true);
+            wp_enqueue_script('oftto-customize-preview', plugin_dir_url( __FILE__ ) . 'js/customize-preview.js', array('jquery','customize-preview'), self::VERSION, true);
 
         }
 
@@ -4557,5 +4553,3 @@ color: <?php echo wp_kses($mod, 'strip'); ?>;
     }
 
 }
-
-?>
